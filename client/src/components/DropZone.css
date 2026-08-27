@@ -1,0 +1,76 @@
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 220px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--duration-base) var(--ease-standard),
+    background var(--duration-base) var(--ease-standard);
+}
+
+.dropzone:hover {
+  border-color: var(--color-ink-soft);
+}
+
+.dropzone--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* The aperture: concentric rings that close in slightly on drag-active,
+   echoing a camera iris. Purely decorative, aria-hidden. */
+.dropzone__ring {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  transition: transform var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.dropzone__ring::before,
+.dropzone__ring::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+}
+
+.dropzone__ring::after {
+  inset: 32px;
+}
+
+.dropzone--active .dropzone__ring {
+  transform: scale(0.82);
+  border-color: var(--color-accent);
+}
+
+.dropzone--active .dropzone__ring::before,
+.dropzone--active .dropzone__ring::after {
+  border-color: var(--color-accent);
+}
+
+.dropzone__label {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin: 0;
+  z-index: 1;
+}
+
+.dropzone__hint {
+  position: relative;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  margin: 0;
+  z-index: 1;
+}
